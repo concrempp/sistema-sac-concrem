@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <title>Novo SAC</title>
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <aside id="sidebar"></aside>
+
+  <main class="pagina-estreita">
+    <h1>Cadastrar novo SAC</h1>
+
+    <form id="form-novo-sac">
+      <fieldset>
+        <legend>Identificação</legend>
+
+        <div class="linha">
+          <div class="campo">
+            <label for="numero_reclamacao">Nº da reclamação</label>
+            <input type="text" id="numero_reclamacao" name="numero_reclamacao" />
+          </div>
+          <div class="campo">
+            <label for="data_abertura">Data de abertura *</label>
+            <input type="date" id="data_abertura" name="data_abertura" required />
+          </div>
+        </div>
+
+        <div class="linha">
+          <div class="campo">
+            <label for="cliente_empresa">Cliente / Empresa *</label>
+            <input type="text" id="cliente_empresa" name="cliente_empresa" required />
+          </div>
+          <div class="campo">
+            <label for="obra_local">Obra / Local</label>
+            <input type="text" id="obra_local" name="obra_local" />
+          </div>
+        </div>
+
+        <div class="linha">
+          <div class="campo">
+            <label for="representante">Representante</label>
+            <input type="text" id="representante" name="representante" />
+          </div>
+          <div class="campo">
+            <label for="segmento">Segmento</label>
+            <input type="text" id="segmento" name="segmento" />
+          </div>
+        </div>
+      </fieldset>
+
+      <fieldset>
+        <legend>Pedido e reclamação</legend>
+
+        <div class="linha">
+          <div class="campo">
+            <label for="numero_pedido_venda">Nº do pedido de venda</label>
+            <input type="text" id="numero_pedido_venda" name="numero_pedido_venda" />
+          </div>
+          <div class="campo">
+            <label for="numero_pedido_reposicao">Nº do pedido de reposição</label>
+            <input type="text" id="numero_pedido_reposicao" name="numero_pedido_reposicao" />
+          </div>
+        </div>
+
+        <div class="campo">
+          <label for="tipo_reclamacao">Tipo de reclamação</label>
+          <input type="text" id="tipo_reclamacao" name="tipo_reclamacao" placeholder="Ex: Porta com furo" />
+        </div>
+
+        <div class="linha">
+          <div class="campo">
+            <label for="quantidade_produtos">Quantidade de produtos</label>
+            <input type="number" id="quantidade_produtos" name="quantidade_produtos" min="0" />
+          </div>
+          <div class="campo">
+            <label for="analise">Análise</label>
+            <select id="analise" name="analise">
+              <option value="Aguardando" selected>Aguardando</option>
+              <option value="Procede">Procede</option>
+              <option value="Não procede">Não procede</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="campo">
+          <label>Causa(s) da reclamação</label>
+          <div class="causas-lista" id="lista-causas">
+            <!-- preenchido dinamicamente por sac-form.js a partir da tabela `causa` -->
+          </div>
+        </div>
+      </fieldset>
+
+      <fieldset>
+        <legend>Custo e status</legend>
+
+        <div class="linha">
+          <div class="campo">
+            <label for="responsavel_custo">Responsável pelo custo</label>
+            <select id="responsavel_custo" name="responsavel_custo">
+              <option value="">Não definido</option>
+              <option value="Parceria comercial">Parceria comercial</option>
+              <option value="Parceria - Marketing">Parceria - Marketing</option>
+              <option value="Descontado do motorista">Descontado do motorista</option>
+              <option value="Fora da garantia">Fora da garantia</option>
+            </select>
+          </div>
+          <div class="campo">
+            <label for="valor_pedido_reposicao">Valor do pedido de reposição (R$)</label>
+            <input type="number" id="valor_pedido_reposicao" name="valor_pedido_reposicao" step="0.01" min="0" />
+          </div>
+        </div>
+
+        <div class="campo">
+          <label for="status">Status *</label>
+          <select id="status" name="status" required>
+            <option value="Aguardando liberação" selected>Aguardando liberação</option>
+            <option value="Entregue">Entregue</option>
+            <option value="Liberado">Liberado</option>
+          </select>
+        </div>
+      </fieldset>
+
+      <fieldset>
+        <legend>Localização e observações</legend>
+
+        <div class="linha">
+          <div class="campo">
+            <label for="cidade">Cidade</label>
+            <input type="text" id="cidade" name="cidade" />
+          </div>
+          <div class="campo">
+            <label for="estado">Estado (UF)</label>
+            <input type="text" id="estado" name="estado" maxlength="2" style="text-transform: uppercase;" />
+          </div>
+        </div>
+
+        <div class="campo checkbox-inline">
+          <input type="checkbox" id="foi_resolvido" name="foi_resolvido" />
+          <label for="foi_resolvido">Já foi resolvido</label>
+        </div>
+
+        <div class="campo">
+          <label for="observacoes">Observações</label>
+          <textarea id="observacoes" name="observacoes" rows="4"></textarea>
+        </div>
+      </fieldset>
+
+      <button type="submit">Salvar SAC</button>
+      <div id="mensagem"></div>
+    </form>
+
+    <section id="secao-upload" style="display: none; margin-top: 24px; border-top: 1px solid #dfe3e8; padding-top: 20px;">
+      <h2>Anexar arquivos a este SAC</h2>
+      <div class="campo">
+        <label for="upload_tipo">Tipo de documento</label>
+        <select id="upload_tipo">
+          <option value="Foto">Foto</option>
+          <option value="Vídeo">Vídeo</option>
+          <option value="NF">NF</option>
+          <option value="Pedido">Pedido</option>
+          <option value="Comprovante">Comprovante</option>
+          <option value="Laudo Técnico">Laudo Técnico</option>
+          <option value="Outro">Outro</option>
+        </select>
+      </div>
+      <div class="campo">
+        <label for="upload_arquivo">Arquivo</label>
+        <input type="file" id="upload_arquivo" />
+      </div>
+      <button type="button" id="botao-enviar-arquivo">Enviar arquivo</button>
+      <div id="mensagem-upload"></div>
+      <ul id="lista-arquivos-enviados"></ul>
+      <p style="margin-top: 16px;"><a href="/novo-sac">Cadastrar outro SAC</a></p>
+    </section>
+  </main>
+
+  <script src="js/layout.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="js/supabaseClient.js"></script>
+  <script src="js/auth-guard.js"></script>
+  <script src="js/upload.js"></script>
+  <script src="js/sac-form.js"></script>
+</body>
+</html>

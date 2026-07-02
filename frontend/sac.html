@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <title>Detalhe do SAC</title>
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <aside id="sidebar"></aside>
+
+  <main class="pagina-estreita">
+    <p><a href="/listagem">&larr; Voltar para a listagem</a></p>
+    <h1 id="titulo-sac">Carregando...</h1>
+
+    <div id="dados-sac"></div>
+
+    <section style="margin-top: 24px; border-top: 1px solid #dfe3e8; padding-top: 20px;">
+      <h2>Fotos</h2>
+      <div id="carrossel-fotos" style="display: none; text-align: center;">
+        <div style="display: flex; align-items: center; justify-content: center; gap: 16px;">
+          <button type="button" id="carrossel-anterior" aria-label="Foto anterior">&larr;</button>
+          <img id="carrossel-imagem" style="max-width: 100%; max-height: 400px; border-radius: 8px;" />
+          <button type="button" id="carrossel-proxima" aria-label="Próxima foto">&rarr;</button>
+        </div>
+        <p id="carrossel-contador" style="margin-top: 8px; color: #52606d;"></p>
+      </div>
+      <p id="carrossel-vazio">Carregando fotos...</p>
+    </section>
+
+    <section style="margin-top: 24px; border-top: 1px solid #dfe3e8; padding-top: 20px;">
+      <h2>Documentos anexados</h2>
+      <ul id="lista-documentos">
+        <li>Carregando...</li>
+      </ul>
+    </section>
+
+    <section style="margin-top: 24px; border-top: 1px solid #dfe3e8; padding-top: 20px;">
+      <h2>Anexar novo arquivo</h2>
+      <div class="campo">
+        <label for="upload_tipo">Tipo de documento</label>
+        <select id="upload_tipo">
+          <option value="Foto">Foto</option>
+          <option value="Vídeo">Vídeo</option>
+          <option value="NF">NF</option>
+          <option value="Pedido">Pedido</option>
+          <option value="Comprovante">Comprovante</option>
+          <option value="Laudo Técnico">Laudo Técnico</option>
+          <option value="Outro">Outro</option>
+        </select>
+      </div>
+      <div class="campo">
+        <label for="upload_arquivo">Arquivo</label>
+        <input type="file" id="upload_arquivo" />
+      </div>
+      <button type="button" id="botao-enviar-arquivo">Enviar arquivo</button>
+      <div id="mensagem"></div>
+    </section>
+
+    <section style="margin-top: 24px; border-top: 1px solid #dfe3e8; padding-top: 20px;">
+      <h2>Zona de risco</h2>
+      <p style="color: var(--cor-texto-secundario); font-size: 0.9em;">
+        Excluir o SAC remove também todos os arquivos anexados, tanto do banco quanto do Google Drive. Não é possível desfazer.
+      </p>
+      <button type="button" id="botao-excluir-sac" class="perigo-cheio">Excluir este SAC</button>
+    </section>
+  </main>
+
+  <script src="js/layout.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="js/supabaseClient.js"></script>
+  <script src="js/auth-guard.js"></script>
+  <script src="js/upload.js"></script>
+  <script src="js/sac-detalhe.js"></script>
+</body>
+</html>

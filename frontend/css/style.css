@@ -1,0 +1,285 @@
+/* Estilo simples e único para todas as telas do sistema de SAC.
+   Cores da marca Concrem: verde escuro como primária, branco como base
+   (ver memória do projeto / README para a origem exata do código). */
+
+:root {
+  --cor-primaria: #055226;
+  --cor-primaria-hover: #043d1c;
+  --cor-primaria-clara: #e6f0e9;
+  --cor-texto: #1f2933;
+  --cor-texto-secundario: #52606d;
+  --cor-borda: #e2e8f0;
+  --cor-fundo: #f8f9fa;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  font-family: -apple-system, Segoe UI, Arial, sans-serif;
+  background: var(--cor-fundo);
+  color: var(--cor-texto);
+  margin: 0;
+  padding: 0;
+  display: flex;
+  min-height: 100vh;
+}
+
+a {
+  color: var(--cor-primaria);
+}
+
+/* Menu lateral fixo, compartilhado por todas as páginas (montado por js/layout.js). */
+#sidebar {
+  width: 240px;
+  flex-shrink: 0;
+  background: white;
+  border-right: 1px solid var(--cor-borda);
+  padding: 20px 0;
+  display: flex;
+  flex-direction: column;
+}
+
+#sidebar .logo {
+  display: block;
+  max-width: 160px;
+  margin: 0 20px 24px;
+}
+
+#sidebar nav {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+#sidebar nav a {
+  color: var(--cor-texto-secundario);
+  text-decoration: none;
+  padding: 10px 20px;
+  margin: 0 8px;
+  border-radius: 6px;
+  font-weight: 500;
+}
+
+#sidebar nav a:hover {
+  background: var(--cor-primaria-clara);
+  color: var(--cor-primaria);
+}
+
+#sidebar nav a.ativo {
+  background: var(--cor-primaria);
+  color: white;
+}
+
+.botao-sair {
+  margin: 16px 20px 0;
+  margin-top: auto; /* empurra o botão para o rodapé do menu lateral */
+  background: none;
+  color: var(--cor-texto-secundario);
+  border: 1px solid var(--cor-borda);
+  align-self: flex-start;
+}
+
+.botao-sair:hover {
+  background: var(--cor-fundo);
+  color: var(--cor-texto);
+}
+
+/* Tela de login: sem menu lateral, layout simples e centralizado. */
+body.pagina-login {
+  display: block;
+}
+
+/* Por padrão, o conteúdo ocupa toda a largura disponível ao lado do menu
+   (bom para telas largas como Início e Listagem, com cards/gráficos/tabelas). */
+main {
+  flex: 1;
+  margin: 24px;
+  max-width: 1600px;
+  background: white;
+  padding: 24px 32px;
+  border-radius: 8px;
+  border: 1px solid var(--cor-borda);
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.04);
+}
+
+/* Páginas de formulário (ex: cadastro de SAC) ficam mais legíveis com uma
+   largura menor, centralizadas, em vez de esticar campos por toda a tela. */
+main.pagina-estreita {
+  max-width: 800px;
+  margin: 24px auto;
+}
+
+fieldset {
+  border: 1px solid var(--cor-borda);
+  border-radius: 6px;
+  margin-bottom: 20px;
+  padding: 16px;
+}
+
+legend {
+  font-weight: 600;
+  padding: 0 8px;
+}
+
+.campo {
+  margin-bottom: 14px;
+  display: flex;
+  flex-direction: column;
+}
+
+.campo label {
+  font-size: 0.9em;
+  font-weight: 600;
+  margin-bottom: 4px;
+}
+
+.campo input,
+.campo select,
+.campo textarea {
+  padding: 8px;
+  border: 1px solid #cbd2d9;
+  border-radius: 4px;
+  font-size: 1em;
+}
+
+.campo input:focus,
+.campo select:focus,
+.campo textarea:focus {
+  outline: 2px solid var(--cor-primaria-clara);
+  border-color: var(--cor-primaria);
+}
+
+.linha {
+  display: flex;
+  gap: 16px;
+}
+
+.linha .campo {
+  flex: 1;
+}
+
+.causas-lista {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 20px;
+}
+
+.causas-lista label {
+  font-weight: normal;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.checkbox-inline {
+  flex-direction: row;
+  align-items: center;
+  gap: 8px;
+}
+
+button {
+  background: var(--cor-primaria);
+  color: white;
+  border: none;
+  padding: 10px 20px;
+  border-radius: 6px;
+  font-size: 1em;
+  cursor: pointer;
+}
+
+button:hover {
+  background: var(--cor-primaria-hover);
+}
+
+/* Ações destrutivas (excluir SAC, excluir documento) — visualmente
+   diferentes das ações normais, para deixar claro que não tem volta. */
+button.perigo,
+.link-perigo {
+  background: none;
+  color: #bf2600;
+  border: 1px solid #ffbdad;
+  padding: 4px 10px;
+  font-size: 0.85em;
+}
+
+button.perigo:hover,
+.link-perigo:hover {
+  background: #ffebe6;
+}
+
+button.perigo-cheio {
+  background: #bf2600;
+  color: white;
+}
+
+button.perigo-cheio:hover {
+  background: #911e00;
+}
+
+/* Abas simples para alternar entre gráficos, na página Início. */
+.aba-grafico {
+  background: var(--cor-fundo);
+  color: var(--cor-texto-secundario);
+  border: 1px solid var(--cor-borda);
+}
+
+.aba-grafico:hover {
+  background: var(--cor-primaria-clara);
+  color: var(--cor-primaria);
+}
+
+.aba-grafico.ativa {
+  background: var(--cor-primaria);
+  color: white;
+  border-color: var(--cor-primaria);
+}
+
+/* Cards de resumo, usados na página Início (dashboard). */
+.cartoes-resumo {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 16px;
+  margin-bottom: 24px;
+}
+
+.cartao {
+  background: white;
+  border: 1px solid var(--cor-borda);
+  border-radius: 8px;
+  padding: 16px 20px;
+}
+
+.cartao .rotulo {
+  font-size: 0.85em;
+  color: var(--cor-texto-secundario);
+  margin: 0 0 8px;
+}
+
+.cartao .valor {
+  font-size: 1.6em;
+  font-weight: 700;
+  margin: 0;
+}
+
+#mensagem {
+  margin-top: 16px;
+  padding: 10px 14px;
+  border-radius: 4px;
+  display: none;
+}
+
+#mensagem.sucesso {
+  display: block;
+  background: #e3fcef;
+  color: #0a6640;
+  border: 1px solid #79e2b0;
+}
+
+#mensagem.erro {
+  display: block;
+  background: #ffebe6;
+  color: #bf2600;
+  border: 1px solid #ff8f73;
+}

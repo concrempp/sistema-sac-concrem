@@ -1,0 +1,16 @@
+# Chave da Service Account do Google Drive — NUNCA deve ir para o git.
+# Ela é usada como secret dentro do Supabase (Edge Functions), não fica no código.
+sac-concrem-*.json
+*.serviceaccount.json
+
+# Configuração local do Supabase CLI (contém referências ao projeto local)
+supabase/.temp/
+
+# Variáveis de ambiente locais (se vierem a existir)
+.env
+.env.local
+
+# Arquivos do sistema operacional / editor
+.DS_Store
+Thumbs.db
+.vscode/

@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <title>Início — Sistema de SAC</title>
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <aside id="sidebar"></aside>
+
+  <main>
+    <div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 20px;">
+      <h1 style="margin: 0;">Início</h1>
+      <div class="campo" style="margin: 0;">
+        <label for="filtro_ano_dashboard">Ano</label>
+        <select id="filtro_ano_dashboard"></select>
+      </div>
+    </div>
+
+    <div id="mensagem"></div>
+
+    <div class="cartoes-resumo">
+      <div class="cartao">
+        <p class="rotulo">Total de SACs</p>
+        <p class="valor" id="cartao-total-sacs">-</p>
+      </div>
+      <div class="cartao">
+        <p class="rotulo">Custo total</p>
+        <p class="valor" id="cartao-custo-total">-</p>
+      </div>
+      <div class="cartao">
+        <p class="rotulo">Custo médio por SAC</p>
+        <p class="valor" id="cartao-custo-medio">-</p>
+      </div>
+      <div class="cartao">
+        <p class="rotulo">Resolvidos</p>
+        <p class="valor" id="cartao-resolvidos">-</p>
+      </div>
+    </div>
+
+    <section style="background: white; border: 1px solid var(--cor-borda); border-radius: 8px; padding: 20px; margin-bottom: 24px;">
+      <h2 style="margin-top: 0;">Custo por mês</h2>
+      <canvas id="grafico-custo-mes" height="90"></canvas>
+    </section>
+
+    <section style="background: white; border: 1px solid var(--cor-borda); border-radius: 8px; padding: 20px; margin-bottom: 24px;">
+      <div style="display: flex; gap: 8px; margin-bottom: 16px;">
+        <button type="button" id="aba-cliente" class="aba-grafico">Custo por cliente</button>
+        <button type="button" id="aba-tipo" class="aba-grafico">Custo por tipo de reclamação</button>
+      </div>
+      <canvas id="grafico-cliente" height="90"></canvas>
+      <canvas id="grafico-tipo" height="90" style="display: none;"></canvas>
+    </section>
+
+    <section style="background: white; border: 1px solid var(--cor-borda); border-radius: 8px; padding: 20px;">
+      <div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 12px;">
+        <h2 style="margin: 0;">SACs mais recentes</h2>
+        <a href="/listagem">Ver todos &rarr;</a>
+      </div>
+      <div style="overflow-x: auto;">
+        <table style="width: 100%; border-collapse: collapse;">
+          <thead>
+            <tr style="text-align: left; border-bottom: 2px solid var(--cor-borda);">
+              <th style="padding: 8px;">ID</th>
+              <th style="padding: 8px;">Cliente</th>
+              <th style="padding: 8px;">Abertura</th>
+              <th style="padding: 8px;">Status</th>
+              <th style="padding: 8px;">Valor Reposição</th>
+              <th style="padding: 8px;">Ações</th>
+            </tr>
+          </thead>
+          <tbody id="corpo-tabela-recentes">
+            <!-- preenchido dinamicamente por dashboard.js -->
+          </tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+
+  <script src="js/layout.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <script src="js/supabaseClient.js"></script>
+  <script src="js/auth-guard.js"></script>
+  <script src="js/dashboard.js"></script>
+</body>
+</html>
